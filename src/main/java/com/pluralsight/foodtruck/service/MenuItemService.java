@@ -18,27 +18,38 @@ public class MenuItemService {
 
     public List<MenuItem> getAll() {
         // get every menu item
-        return null;
+        return menuItemRepository.findAll();
     }
 
     public MenuItem getById(int id) {
         // get one menu item by its id; null when there is none
-        return null;
+        return menuItemRepository.findById(id).orElse(null);
     }
 
     public MenuItem create(MenuItem menuItem) {
         // insert a new menu item and return it with its new id
         // (a body that carries an id must still create a new row)
-        return null;
+        menuItem.setMenuItemId(0);
+        return menuItemRepository.save(menuItem);
     }
 
     public MenuItem update(int id, MenuItem menuItem) {
         // replace every field of the menu item with this id and return it
         // null when there is no menu item with this id
-        return null;
+        MenuItem existingMenuItem = menuItemRepository.findById(id).orElse(null);
+        if (existingMenuItem == null) {
+            return null;
+        }
+
+        existingMenuItem.setTruckId(menuItem.getTruckId());
+        existingMenuItem.setName(menuItem.getName());
+        existingMenuItem.setPrice(menuItem.getPrice());
+        existingMenuItem.setVegetarian(menuItem.isVegetarian());
+        return menuItemRepository.save(existingMenuItem);
     }
 
     public void delete(int id) {
         // delete the menu item with this id
+        menuItemRepository.deleteById(id);
     }
 }
