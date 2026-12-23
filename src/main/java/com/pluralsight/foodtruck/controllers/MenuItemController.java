@@ -4,6 +4,7 @@ import com.pluralsight.foodtruck.models.MenuItem;
 import com.pluralsight.foodtruck.service.MenuItemService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -31,6 +32,7 @@ public class MenuItemController {
     // add the annotation for a GET action
     //     GET http://localhost:8080/menu-items
     @GetMapping
+    @PreAuthorize("permitAll()")
     public List<MenuItem> getAll() {
         // return every menu item (200 OK)
         return menuItemService.getAll();
@@ -39,6 +41,7 @@ public class MenuItemController {
     // add the annotation for a GET action; the url includes the id
     //     GET http://localhost:8080/menu-items/3
     @GetMapping("/{id}")
+    @PreAuthorize("permitAll()")
     public MenuItem getById(@PathVariable int id) {
         // return the menu item with this id (200 OK)
         // an unknown id answers 404 Not Found, with a message that names the id
@@ -54,6 +57,7 @@ public class MenuItemController {
     // add the annotation for a POST action
     //     POST http://localhost:8080/menu-items     body: a menu item
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<MenuItem> create(@RequestBody MenuItem menuItem) {
         // insert the menu item and return it, with its new id, with status 201 Created
         MenuItem createdItem = menuItemService.create(menuItem);
@@ -63,6 +67,7 @@ public class MenuItemController {
     // add the annotation for a PUT action; the url includes the id
     //     PUT http://localhost:8080/menu-items/3     body: a menu item
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public MenuItem update(@PathVariable int id, @RequestBody MenuItem menuItem) {
         // replace every field of the menu item and return it (200 OK)
         // an unknown id answers 404 Not Found
@@ -78,6 +83,7 @@ public class MenuItemController {
     // add the annotation for a DELETE action; the url includes the id
     //     DELETE http://localhost:8080/menu-items/3
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable int id) {
         // delete the menu item and answer 204 No Content
         // an unknown id answers 404 Not Found

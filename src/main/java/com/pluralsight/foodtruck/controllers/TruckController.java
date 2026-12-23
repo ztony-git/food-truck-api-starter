@@ -5,6 +5,7 @@ import com.pluralsight.foodtruck.models.Truck;
 import com.pluralsight.foodtruck.service.TruckService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,6 +34,7 @@ public class TruckController {
 
     // GET /trucks
     @GetMapping
+    @PreAuthorize("permitAll()")
     public List<Truck> getAll(@RequestParam(required = false) String name,
                               @RequestParam(required = false) String city,
                               @RequestParam(required = false) String foodType,
@@ -42,6 +44,7 @@ public class TruckController {
 
     // GET /trucks/2
     @GetMapping("/{id}")
+    @PreAuthorize("permitAll()")
     public Truck getById(@PathVariable int id) {
         Truck truck = truckService.getById(id);
         if (truck == null) {
@@ -52,6 +55,7 @@ public class TruckController {
 
     // GET /trucks/1/menu-items and GET /trucks/1/menu-items?maxPrice=10
     @GetMapping("/{id}/menu-items")
+    @PreAuthorize("permitAll()")
     public List<MenuItem> getMenu(@PathVariable int id,
                                   @RequestParam(required = false) BigDecimal maxPrice) {
         if (truckService.getById(id) == null) {
@@ -62,6 +66,7 @@ public class TruckController {
 
     // POST /trucks
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Truck> create(@RequestBody Truck truck) {
         if (truck.getName().isBlank() || truck.getCity().isBlank() || truck.getFoodType().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Truck must have name, city, and food type.");
@@ -84,6 +89,7 @@ public class TruckController {
 
     // PUT /trucks/2
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Truck update(@PathVariable int id, @RequestBody Truck truck) {
         Truck updated = truckService.update(id, truck);
         if (updated == null) {
@@ -94,6 +100,7 @@ public class TruckController {
 
     // DELETE /trucks/2
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable int id) {
         if (truckService.getById(id) == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No truck with id " + id);
