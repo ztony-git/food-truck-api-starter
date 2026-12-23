@@ -52,6 +52,10 @@ public class TruckService {
 
     public Truck create(Truck truck) {
         // id 0 means "new": save inserts a row and MySQL gives the id
+        if (truckRepository.existsByNameAndCity(truck.getName(), truck.getCity())) {
+            return null;
+        }
+
         truck.setTruckId(0);
         return truckRepository.save(truck);
     }

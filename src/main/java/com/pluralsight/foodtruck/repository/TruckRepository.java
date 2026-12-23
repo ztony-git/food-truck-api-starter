@@ -5,4 +5,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 // Reads and writes the trucks table. Spring writes the class for us.
 public interface TruckRepository extends JpaRepository<Truck, Integer> {
+    boolean existsByNameAndCity(String city, String name);
 }

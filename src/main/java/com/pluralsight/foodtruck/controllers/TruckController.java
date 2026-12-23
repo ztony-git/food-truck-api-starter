@@ -69,17 +69,11 @@ public class TruckController {
     @PostMapping
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Truck> create(@Valid @RequestBody Truck truck) {
-        List<Truck> repeated = truckService.search(truck.getName(), truck.getCity(), null, null);
+        Truck saved = truckService.create(truck);
 
-        for (Truck truckItem : repeated) {
-            System.out.println(truckItem.getName() + " " + truckItem.getCity());
-        }
-
-        if (!repeated.isEmpty()) {
+        if (saved == null) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Truck already exists.");
         }
-
-        Truck saved = truckService.create(truck);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
