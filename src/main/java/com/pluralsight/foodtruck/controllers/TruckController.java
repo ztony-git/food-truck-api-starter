@@ -3,6 +3,7 @@ package com.pluralsight.foodtruck.controllers;
 import com.pluralsight.foodtruck.models.MenuItem;
 import com.pluralsight.foodtruck.models.Truck;
 import com.pluralsight.foodtruck.service.TruckService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -67,11 +68,7 @@ public class TruckController {
     // POST /trucks
     @PostMapping
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ResponseEntity<Truck> create(@RequestBody Truck truck) {
-        if (truck.getName().isBlank() || truck.getCity().isBlank() || truck.getFoodType().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Truck must have name, city, and food type.");
-        }
-
+    public ResponseEntity<Truck> create(@Valid @RequestBody Truck truck) {
         List<Truck> repeated = truckService.search(truck.getName(), truck.getCity(), null, null);
 
         for (Truck truckItem : repeated) {

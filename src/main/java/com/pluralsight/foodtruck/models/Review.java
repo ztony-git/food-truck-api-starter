@@ -1,6 +1,8 @@
 package com.pluralsight.foodtruck.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 @Entity
 @Table(name = "reviews")
@@ -16,6 +18,8 @@ public class Review {
     @Column(name = "user_id")
     private int userId;
 
+    @Min(value = 0, message = "Must be rated between 1-5 stars.")
+    @Max(value = 5, message = "Must be rated between 1-5 stars.")
     @Column(name = "rating")
     private int rating;
 

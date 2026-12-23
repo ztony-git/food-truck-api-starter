@@ -4,6 +4,7 @@ import com.pluralsight.foodtruck.models.Review;
 import com.pluralsight.foodtruck.repository.ReviewRepository;
 import com.pluralsight.foodtruck.service.ReviewService;
 import com.pluralsight.foodtruck.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -46,13 +47,9 @@ public class ReviewController {
 
     @PostMapping
     @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<Review> create(@RequestBody Review review, Principal principal) {
+    public ResponseEntity<Review> create(@Valid @RequestBody Review review, Principal principal) {
         review.setUserId(userService.getIdByUsername(principal.getName()));
         Review createdItem = reviewService.create(review);
-
-        if (createdItem.getRating() > 5 ||  createdItem.getRating() < 1) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid rating");
-        }
 
         return ResponseEntity.status(HttpStatus.CREATED).body(createdItem);
     }
