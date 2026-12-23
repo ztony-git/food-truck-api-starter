@@ -46,7 +46,7 @@ public class TruckService {
         List<MenuItem> items = menuItemRepository.findByTruckId(truckId);
 
         return items.stream()
-                .filter(item -> maxPrice == null || item.getPrice().compareTo(maxPrice) >= 0)
+                .filter(item -> maxPrice == null || item.getPrice().compareTo(maxPrice) <= 0)
                 .collect(Collectors.toList());
     }
 
