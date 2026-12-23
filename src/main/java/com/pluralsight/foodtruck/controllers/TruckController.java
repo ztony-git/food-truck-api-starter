@@ -84,7 +84,7 @@ public class TruckController {
 
         Truck saved = truckService.create(truck);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved); // already resolved bug
     }
 
     // PUT /trucks/2
