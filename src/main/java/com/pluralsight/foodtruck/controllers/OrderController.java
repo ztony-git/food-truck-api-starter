@@ -34,8 +34,10 @@ public class OrderController {
     // GET /orders
     @GetMapping
     @PreAuthorize("isAuthenticated()")
-    public List<Order> getAll() {
-        return orderService.getAll();
+    public List<Order> getAll(Principal principal) {
+        int userId = userService.getIdByUsername(principal.getName());
+
+        return orderService.getByUserId(userId);
     }
 
     // POST /orders

@@ -10,9 +10,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 // The work on orders: reading them with their lines, and placing a new one.
 @Service
@@ -36,6 +38,18 @@ public class OrderService {
             order.setLines(orderLineRepository.findByOrderId(order.getOrderId()));
         }
         return orders;
+    }
+
+    public List<Order> getByUserId(Integer userId) {
+        if (userId == null) {
+            return null;
+        }
+
+        List<Order> orders = orderRepository.findAll();
+
+        return orders.stream()
+                .filter(order -> order.getUserId() == userId)
+                .collect(Collectors.toList());
     }
 
     // Saves the order row, then one row per line.
