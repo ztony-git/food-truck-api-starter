@@ -63,8 +63,23 @@ public class TruckController {
     // POST /trucks
     @PostMapping
     public ResponseEntity<Truck> create(@RequestBody Truck truck) {
+        if (truck.getName().isBlank() || truck.getCity().isBlank() || truck.getFoodType().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Truck must have name, city, and food type.");
+        }
+
+        List<Truck> repeated = truckService.search(truck.getName(), truck.getCity(), null, null);
+
+        for (Truck truckItem : repeated) {
+            System.out.println(truckItem.getName() + " " + truckItem.getCity());
+        }
+
+        if (!repeated.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Truck already exists.");
+        }
+
         Truck saved = truckService.create(truck);
-        return ResponseEntity.ok(saved);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
     // PUT /trucks/2
